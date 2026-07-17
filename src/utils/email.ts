@@ -91,6 +91,49 @@ export async function sendPasswordResetEmail(name: string, email: string, otp: s
   })
 }
 
+export async function sendNewsletterWelcomeEmail(email: string) {
+  await resend.emails.send({
+    from: FROM,
+    to: email,
+    subject: `You're subscribed — ${BRAND}`,
+    html: `
+      <!DOCTYPE html>
+      <html>
+        <body style="margin:0;padding:0;background:#faf9f7;font-family:'DM Sans',Arial,sans-serif;">
+          <table width="100%" cellpadding="0" cellspacing="0" style="background:#faf9f7;padding:40px 0;">
+            <tr><td align="center">
+              <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border:1px solid #ede9e3;">
+                <tr><td style="background:#000000;padding:32px 40px;text-align:center;">
+                  <p style="margin:0;color:#ffffff;font-size:22px;letter-spacing:6px;text-transform:uppercase;font-weight:300;">
+                    NaijaStyle <span style="color:#D4B78F;">Atelier</span>
+                  </p>
+                </td></tr>
+                <tr><td style="padding:48px 40px;">
+                  <p style="margin:0 0 8px;color:#D4B78F;font-size:11px;letter-spacing:4px;text-transform:uppercase;">Subscribed</p>
+                  <h1 style="margin:0 0 24px;font-size:32px;font-weight:300;color:#1a1a1a;line-height:1.2;">You're on the list ✨</h1>
+                  <p style="margin:0 0 16px;color:#555555;font-size:15px;line-height:1.7;">
+                    Thank you for subscribing to <strong>NaijaStyle Atelier</strong>. You'll be the first to hear about new arrivals, exclusive drops, and members-only offers.
+                  </p>
+                  <table cellpadding="0" cellspacing="0"><tr><td style="background:#D4B78F;padding:14px 36px;">
+                    <a href="${process.env.FRONTEND_URL || 'http://localhost:3000'}/shop" style="color:#000000;text-decoration:none;font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:600;">Shop Now</a>
+                  </td></tr></table>
+                </td></tr>
+                <tr><td style="padding:0 40px;"><hr style="border:none;border-top:1px solid #ede9e3;" /></td></tr>
+                <tr><td style="padding:24px 40px;text-align:center;">
+                  <p style="margin:0;color:#aaaaaa;font-size:12px;line-height:1.6;">
+                    You're receiving this because you subscribed at NaijaStyle Atelier.<br />
+                    © ${new Date().getFullYear()} NaijaStyle Atelier. All rights reserved.
+                  </p>
+                </td></tr>
+              </table>
+            </td></tr>
+          </table>
+        </body>
+      </html>
+    `,
+  })
+}
+
 export async function sendContactNotification(name: string, email: string, message: string) {
   await resend.emails.send({
     from: FROM,

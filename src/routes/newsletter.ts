@@ -1,6 +1,7 @@
 import { Router, Request, Response } from 'express'
 import Subscriber from '../models/Subscriber'
 import { requireAdmin } from '../middleware/auth'
+import { sendNewsletterWelcomeEmail } from '../utils/email'
 
 const router = Router()
 
@@ -15,7 +16,12 @@ router.post('/', async (req: Request, res: Response) => {
     if (existing) return res.status(200).json({ message: "You're already subscribed!" })
 
     const saved = await Subscriber.create({ email })
-    return res.status(201).json({ message: 'Subscribed successfully!', subscriber: saved })
+
+    sendNewsletterWelcomeEmail(email).catch(err =>
+      console.error('Newsletter welcome email failed to send:', err.message)
+    )
+
+    return res.status(201).json({ message: 'Subscribed successfully! Check your inbox 📬', subscriber: saved })
   } catch (err: any) {
     if (err.code === 11000) return res.status(200).json({ message: "You're already subscribed!" })
     console.error('Newsletter subscribe error:', err)
