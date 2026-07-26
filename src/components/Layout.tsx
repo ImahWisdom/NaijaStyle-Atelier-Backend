@@ -52,7 +52,7 @@ export default function Layout() {
         {/* Bottom */}
         <div className="px-3 py-5 border-t border-white/5 flex flex-col gap-2">
           <a
-            href="http://localhost:3000" target="_blank" rel="noreferrer"
+            href="https://naijastyle-atelier-frontend.onrender.com/" target="_blank" rel="noreferrer"
             className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs text-gray-500 hover:text-white transition-colors"
           >
             <FiExternalLink size={14} /> View Store
