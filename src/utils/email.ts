@@ -31,7 +31,7 @@ export async function sendWelcomeEmail(name: string, email: string) {
                   </p>
                   <p style="margin:0 0 32px;color:#555555;font-size:15px;line-height:1.7;">Your account is ready. Start exploring our exclusive collections today.</p>
                   <table cellpadding="0" cellspacing="0"><tr><td style="background:#D4B78F;padding:14px 36px;">
-                    <a href="${process.env.FRONTEND_URL || 'http://localhost:3000'}/shop" style="color:#000000;text-decoration:none;font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:600;">Shop Now</a>
+                    <a href="${process.env.FRONTEND_URL || 'http://localhost:3000'}/#/shop" style="color:#000000;text-decoration:none;font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:600;">Shop Now</a>
                   </td></tr></table>
                 </td></tr>
                 <tr><td style="padding:0 40px;"><hr style="border:none;border-top:1px solid #ede9e3;" /></td></tr>
@@ -115,7 +115,7 @@ export async function sendNewsletterWelcomeEmail(email: string) {
                     Thank you for subscribing to <strong>NaijaStyle Atelier</strong>. You'll be the first to hear about new arrivals, exclusive drops, and members-only offers.
                   </p>
                   <table cellpadding="0" cellspacing="0"><tr><td style="background:#D4B78F;padding:14px 36px;">
-                    <a href="${process.env.FRONTEND_URL || 'http://localhost:3000'}/shop" style="color:#000000;text-decoration:none;font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:600;">Shop Now</a>
+                    <a href="${process.env.FRONTEND_URL || 'http://localhost:3000'}/#/shop" style="color:#000000;text-decoration:none;font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:600;">Shop Now</a>
                   </td></tr></table>
                 </td></tr>
                 <tr><td style="padding:0 40px;"><hr style="border:none;border-top:1px solid #ede9e3;" /></td></tr>
